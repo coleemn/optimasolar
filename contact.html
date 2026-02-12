@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Optima Solar Systems Kenya</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">Optima<span>Solar</span></a>
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <a href="contact.html" class="btn btn-primary">Get Quote</a>
+                <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px; color: #e5e7eb;">We'd love to hear from you. Get in touch for
+                a free quote or consultation.</p>
+        </div>
+    </div>
+
+    <section class="section container" style="padding: 40px 20px 80px;">
+        <div class="contact-grid">
+
+            <div class="contact-info">
+                <div style="margin-bottom: 30px;">
+                    <h2 style="margin-bottom: 10px;">Get In Touch</h2>
+                    <p style="color: var(--text-light);">Have a question about solar energy? Our team of experts is
+                        ready to help you switch to clean, renewable power.</p>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-item">
+                        <div class="icon-box">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>Optima Plaza, Mombasa Road<br>Nairobi, Kenya</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon-box">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+254 752813176<br>+254 102378507</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item" style="margin-bottom: 0;">
+                        <div class="icon-box">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>info@optimasolar.co.ke<br>sales@optimasolar.co.ke</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127636.32759972379!2d36.790901!3d-1.292066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d7607755b3%3A0xe6bf4420e640236a!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1689000000000!5m2!1sen!2sus"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <h3 style="margin-bottom: 25px; font-size: 1.5rem;">Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="+254 700 000 000"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject</label>
+                        <select id="subject" name="subject" class="form-control">
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Residential Quote">Residential Solar Quote</option>
+                            <option value="Commercial Quote">Commercial Solar Quote</option>
+                            <option value="Support">Maintenance & Support</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" rows="5" class="form-control"
+                            placeholder="Tell us about your energy needs..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; padding: 15px; font-size: 1.1rem;">Send Message</button>
+                    <p class="form-status" style="margin-top: 15px; text-align: center; display: none;"></p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Optima Solar</h3>
+                <p>Reliable solar energy solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>+254 752813176<br>+254 102378507</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2020 Optima Solar Systems.</p>
+        </div>
+    </footer>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/logo.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Handle Form Submission
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = {
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone.value,
+                subject: form.subject.value,
+                message: form.message.value,
+                created_at: new Date().toISOString()
+            };
+            submitLead(formData);
+        });
+    </script>
+</body>
+
+</html>

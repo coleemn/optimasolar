@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Optima Solar Systems Kenya</title>
+    <meta name="description"
+        content="Explore our wide range of solar products including Inverters, Panels, Batteries, Water Heaters, Pumps, and more.">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pricing.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        .category-header {
+            text-align: center;
+            margin: 60px 0 30px;
+            position: relative;
+        }
+
+        .category-header h2 {
+            font-size: 2rem;
+            display: inline-block;
+            background: var(--white);
+            padding: 0 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .category-header::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">Optima<span>Solar</span></a>
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <a href="contact.html" class="btn btn-primary">Get Quote</a>
+                <button class="mobile-toggle"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header"
+        style="background: var(--primary-color); padding: 80px 0; color: white; text-align: center;">
+        <div class="container">
+            <h1>Our Solar Products</h1>
+            <p>Premium quality solar equipment for every application</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding: 40px 20px;">
+
+        <!-- Pricing Section -->
+        <div class="pricing-section">
+            <div class="container">
+
+                <!-- Calculator -->
+                <div class="pricing-calculator">
+                    <h3 class="calc-headline">Go Solar for Less Than Your Monthly Power Bill</h3>
+                    <div class="calc-controls">
+                        <div class="calc-input-group">
+                            <label for="monthly-bill">Average Monthly Bill (KSh)</label>
+                            <input type="number" id="monthly-bill" class="calc-input" placeholder="e.g. 5000"
+                                value="5000">
+                        </div>
+                        <div class="calc-input-group">
+                            <label for="package-select">Select Package</label>
+                            <select id="package-select" class="calc-input">
+                                <option value="3kw" data-price="8500">3kW Basic (Good)</option>
+                                <option value="5kw" data-price="14500" selected>5-6kW Standard (Better)</option>
+                                <option value="8kw" data-price="21000">8kW Premium (Best)</option>
+                                <option value="10kw" data-price="26000">10kW Elite (Elite)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="calc-results">
+                        <div class="calc-result-item">
+                            <h4>Est. Financing Payment</h4>
+                            <div class="value" id="est-payment">~KSh 14,500<small>/mo</small></div>
+                        </div>
+                        <div class="calc-result-item">
+                            <h4>Potential Savings</h4>
+                            <div class="value highlight" id="est-savings">~KSh 4,500<small>/mo</small></div>
+                        </div>
+                        <div class="calc-result-item">
+                            <h4>Payback Period</h4>
+                            <div class="value" id="payback-period">~3.5 Years</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 15px;">*Figures are estimates based on
+                        average solar production. Financing subject to approval.</p>
+                </div>
+
+                <!-- Urgency Banner -->
+                <div class="urgency-banner">
+                    <span>🔥 Lock in current solar prices before the next electricity tariff increase.</span>
+                    <a href="contact.html" class="urgency-btn">Book Consultation</a>
+                </div>
+
+                <div class="category-header">
+                    <h2>Solar Packages</h2>
+                    <span class="section-subtitle">Choose Your Power Independence Level</span>
+                </div>
+
+                <!-- 4-Column Pricing Grid -->
+                <div class="pricing-grid">
+
+                    <!-- 3kW Package (Good) -->
+                    <div class="pricing-card">
+                        <div class="badge">Fast Seller</div>
+                        <div class="card-header">
+                            <h3 class="card-title">Home Starter</h3>
+                            <div class="card-price">3kW</div>
+                            <div class="card-finance">From KSh 8,500/mo</div>
+                        </div>
+                        <div class="card-features">
+                            <ul class="feature-list">
+                                <li><i data-lucide="check-circle"></i> 3kVA Hybrid Inverter</li>
+                                <li><i data-lucide="battery-charging"></i> 2.4kWh Lithium Battery</li>
+                                <li><i data-lucide="sun"></i> 4x 450W Solar Panels</li>
+                                <li><i data-lucide="home"></i> Small Home (Lighting + TV)</li>
+                                <li><i data-lucide="shield-check"></i> 5-Year Warranty</li>
+                            </ul>
+                        </div>
+                        <div class="card-cta">
+                            <a href="contact.html" class="btn btn-outline btn-full">Get Free Quote</a>
+                        </div>
+                    </div>
+
+                    <!-- 5-6kW Package (Better - Popular) -->
+                    <div class="pricing-card popular">
+                        <div class="badge popular-badge">Most Popular ✨</div>
+                        <div class="card-header">
+                            <h3 class="card-title">Family Standard</h3>
+                            <div class="card-price">5kW - 6kW</div>
+                            <div class="card-finance">From KSh 14,500/mo</div>
+                        </div>
+                        <div class="card-features">
+                            <ul class="feature-list">
+                                <li><i data-lucide="check-circle-2"></i> 5kVA Smart Hybrid Inverter</li>
+                                <li><i data-lucide="battery-charging"></i> 5.1kWh Lithium Battery</li>
+                                <li><i data-lucide="sun"></i> 8x 550W Tier-1 Panels</li>
+                                <li><i data-lucide="home"></i> Full Home (Fridge, TV, Lights)</li>
+                                <li><i data-lucide="wifi"></i> WiFi Monitoring App</li>
+                                <li><i data-lucide="shield-check"></i> 10-Year Warranty</li>
+                            </ul>
+                        </div>
+                        <div class="card-cta">
+                            <a href="contact.html" class="btn btn-primary btn-full">Get Free Quote</a>
+                        </div>
+                    </div>
+
+                    <!-- 8kW Package (Best) -->
+                    <div class="pricing-card">
+                        <div class="badge">High Performance</div>
+                        <div class="card-header">
+                            <h3 class="card-title">Large Home</h3>
+                            <div class="card-price">8kW</div>
+                            <div class="card-finance">From KSh 21,000/mo</div>
+                        </div>
+                        <div class="card-features">
+                            <ul class="feature-list">
+                                <li><i data-lucide="check-circle"></i> 8kVA Powerful Inverter</li>
+                                <li><i data-lucide="battery-charging"></i> 10kWh Lithium Storage</li>
+                                <li><i data-lucide="sun"></i> 12x 550W Tier-1 Panels</li>
+                                <li><i data-lucide="zap"></i> Powers Heavy Appliances</li>
+                                <li><i data-lucide="shield-check"></i> 15-Year Warranty Option</li>
+                            </ul>
+                        </div>
+                        <div class="card-cta">
+                            <a href="contact.html" class="btn btn-outline btn-full">Get Free Quote</a>
+                        </div>
+                    </div>
+
+                    <!-- 10kW Package (Elite) -->
+                    <div class="pricing-card">
+                        <div class="badge premium-badge">Premium</div>
+                        <div class="card-header">
+                            <h3 class="card-title">Executive / Biz</h3>
+                            <div class="card-price">10kW</div>
+                            <div class="card-finance">From KSh 26,000/mo</div>
+                        </div>
+                        <div class="card-features">
+                            <ul class="feature-list">
+                                <li><i data-lucide="check-circle"></i> 10kW 3-Phase Ready</li>
+                                <li><i data-lucide="battery-charging"></i> 15kWh High-Cap Battery</li>
+                                <li><i data-lucide="sun"></i> 16x 550W Bifacial Panels</li>
+                                <li><i data-lucide="building"></i> Large Home or Office</li>
+                                <li><i data-lucide="shield-check"></i> 25-Year Performance Warranty</li>
+                            </ul>
+                        </div>
+                        <div class="card-cta">
+                            <a href="contact.html" class="btn btn-outline btn-full">Get Free Quote</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Trust Boosters -->
+                <div class="trust-boosters">
+                    <div class="trust-item"><i data-lucide="check-circle"></i> 25-Year Panel Warranty</div>
+                    <div class="trust-item"><i data-lucide="award"></i> Certified Installers</div>
+                    <div class="trust-item"><i data-lucide="zap"></i> Tier-1 Equipment</div>
+                    <div class="trust-item"><i data-lucide="map-pin"></i> Nationwide Installation</div>
+                    <div class="trust-item"><i data-lucide="headphones"></i> 24/7 Support</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Solar Inverters -->
+        <div class="category-header">
+            <h2>Solar Inverters</h2>
+        </div>
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Hybrid Inverter">
+                <h3>Hybrid Inverters</h3>
+                <span class="subtitle">3kW - 12kW</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Smart hybrid inverters
+                    compatible with lithium batteries and grid monitoring.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="https://plus.unsplash.com/premium_photo-1661883964999-c1bcb57a7357?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Water Pumping Inverter">
+                <h3>Water Pumping Inverters</h3>
+                <span class="subtitle">2.2kW - 75kW</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">VFD inverters specifically
+                    designed for solar water pumping applications.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?q=80&w=600&auto=format&fit=crop"
+                    alt="Off-Grid Inverter">
+                <h3>Off-Grid Inverters</h3>
+                <span class="subtitle">3kW - 5kW</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Robust stand-alone power
+                    for remote areas without grid access.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="assets/images/commercial-3phase-inverter.jpg" alt="Commercial Inverter">
+                <h3>Commercial 3-Phase</h3>
+                <span class="subtitle">10kW - 100kW</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Heavy-duty hybrid inverters
+                    for factories and large offices.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+        </div>
+
+        <!-- Solar Panels -->
+        <div class="category-header">
+            <h2>Solar Panels</h2>
+        </div>
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Monocrystalline Panel">
+                <h3>Monocrystalline Panels</h3>
+                <span class="subtitle">450W - 550W+</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">High-efficiency Tier 1
+                    panels (Jinko, Longi, JA Solar) for maximum power output.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="https://www.kelvinpowertools.com/img/shp/ECO-SOLAR2201.jpg" alt="Bifacial Solar Panel">
+                <h3>Bifacial Solar Panels</h3>
+                <span class="subtitle">550W+ Double Glass</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Generate power from both
+                    sides. Up to 30% more energy yield.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?q=80&w=600&auto=format&fit=crop"
+                    alt="Polycrystalline Panel">
+                <h3>Polycrystalline Panels</h3>
+                <span class="subtitle">275W - 330W</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Cost-effective solution for
+                    smaller off-grid systems and solar lighting.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+        </div>
+
+        <!-- Lithium Batteries -->
+        <div class="category-header">
+            <h2>Lithium Energy Storage</h2>
+        </div>
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Lithium Battery">
+                <h3>Lithium Ion Batteries</h3>
+                <span class="subtitle">Wall Mount 2.4kWh - 5kWh</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Long-life LiFePO4 batteries
+                    with 6000+ cycles. Perfect for home backup.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=600&auto=format&fit=crop"
+                    alt="Rack Mount Battery">
+                <h3>Rack Mount Modules</h3>
+                <span class="subtitle">5.12kWh 48V</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Scalable LiFePO4 server
+                    rack modules for commercial and large residential systems.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1593941707874-ef25b8b4a92b?q=80&w=600&auto=format&fit=crop"
+                    alt="Powerwall Battery">
+                <h3>Premium Storage</h3>
+                <span class="subtitle">10kWh Powerwall</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Sleek, wall-mounted lithium
+                    storage with built-in battery management and monitoring.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+        </div>
+
+        <!-- Lead-Acid Batteries -->
+        <div class="category-header">
+            <h2>Lead-Acid & Tubular</h2>
+        </div>
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=600&auto=format&fit=crop"
+                    alt="Tubular Battery">
+                <h3>Tubular Batteries</h3>
+                <span class="subtitle">200Ah / 150Ah</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Rugged vented batteries
+                    designed for high temperature and harsh conditions.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="assets/images/gel-battery.png" alt="Gel Battery">
+                <h3>Gel / AGM Batteries</h3>
+                <span class="subtitle">12V 100Ah - 200Ah</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Maintenance-free deep cycle
+                    batteries for solar lighting and small backup kits.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+        </div>
+
+        <!-- Water Heating & Pumping -->
+        <div class="category-header">
+            <h2>Water Solutions</h2>
+        </div>
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1585241645927-c7a8e5840c42?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Solar Water Heater">
+                <h3>Solar Water Heaters</h3>
+                <span class="subtitle">Pressurized & Flat Plate</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">Cut your water heating
+                    bills by up to 90%. Available in 150L, 200L, and 300L.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="assets/images/evacuated-tube.jpg" alt="Evacuated Tube Heater">
+                <h3>Evacuated Tube</h3>
+                <span class="subtitle">200L - 300L</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">High-efficiency vacuum
+                    tubes that work perfectly even on cloudy days.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1566093097221-ac2335b09e70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Solar Water Pump">
+                <h3>Solar Water Pumps</h3>
+                <span class="subtitle">Submersible & Surface</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">AC/DC hybrid pumps for
+                    irrigation and borehole pumping. No batteries required.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+        </div>
+
+        <!-- Accessories & Lighting -->
+        <div class="category-header">
+            <h2>Lighting & Accessories</h2>
+        </div>
+        <div class="product-grid">
+            <div class="card">
+                <img src="assets/images/solar-street-light-new.jpg" alt="Solar Street Light">
+                <h3>Solar Lights</h3>
+                <span class="subtitle">Street & Flood Lights</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">All-in-one solar street
+                    lights and floodlights with motion sensors.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+            <div class="card">
+                <img src="assets/images/accessories.png" alt="Charge Controller">
+                <h3>Accessories & Controllers</h3>
+                <span class="subtitle">MPPT Chargers & Cables</span>
+                <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px;">MPPT charge controllers,
+                    solar cables, mounting structures, and more.</p>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Closing Conversion Section -->
+    <div class="closing-cta">
+        <div class="container">
+            <h2>Stop Renting Power. Start Owning It.</h2>
+            <p class="closing-subtext">Join thousands of homeowners switching to reliable, affordable solar.</p>
+            <div class="cta-group">
+                <a href="contact.html" class="btn btn-secondary" style="font-size: 1.1rem; padding: 15px 30px;">Get Free
+                    Solar Consultation</a>
+                <a href="tel:+254752813176" class="btn btn-secondary"
+                    style="background: transparent; border-color: rgba(255,255,255,0.3);">Call Now</a>
+                <a href="https://wa.me/254752813176" class="btn btn-secondary"
+                    style="background: #25D366; border-color: #25D366;">WhatsApp Us</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Optima Solar</h3>
+                <p>Reliable solar energy solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>+254 752 813 176<br>+254 102 378 507</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2020 Optima Solar Systems.</p>
+        </div>
+    </footer>
+
+    <script src="js/supabase-client.js"></script>
+    <script src="js/logo.js"></script>
+    <script src="js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
